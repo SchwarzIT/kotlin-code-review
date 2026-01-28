@@ -1,19 +1,26 @@
+server:
+  port: ${SERVER_PORT:8080}
+
 spring:
   main:
-    web-application-type: reactive
+    web-application-type: servlet
   datasource:
-    url: "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE"
-    driverClassName: org.h2.Driver
-    username: sa
-    password: password
+    url: ${DB_URL}
+    driverClassName: ${DB_DRIVER}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
   jpa:
     database-platform: "org.hibernate.dialect.H2Dialect"
     hibernate:
-      ddl-auto: update
+      ddl-auto: ${JPA_DDL_AUTO}
+    show-sql: ${JPA_SHOW_SQL}
+  sql:
+    init:
+      mode: ${SQL_INIT_MODE}
   h2:
     console:
-      enabled: true
-      path: /h2-console
+      enabled: ${H2_CONSOLE_ENABLED}
+      path: ${H2_CONSOLE_PATH}
       settings:
         trace: false
         web-allow-others: false
@@ -25,7 +32,7 @@ spring:
 spring-doc:
   pathsToMatch: /api/**
   show-actuator: true
-  swagger-ui.enabled: true
+  swagger-ui.enabled: ${SWAGGER_ENABLED}
 
   api-docs:
-    path: /api-docs
+    path: ${API_DOCS_PATH}
