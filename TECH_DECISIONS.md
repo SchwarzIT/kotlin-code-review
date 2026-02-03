@@ -57,9 +57,9 @@ graph TD
     H2 -->|Implements| Ports
     H2 -->|Uses| JPA
     
-    style DomainLayer fill:#f9f,stroke:#333,stroke-width:2px
-    style DriverAdapters fill:#ccf,stroke:#333
-    style DrivenAdapters fill:#ccf,stroke:#333
+    style DomainLayer fill:#653d63,stroke:#333,stroke-width:2px
+    style DriverAdapters fill:#4f4f62,stroke:#333
+    style DrivenAdapters fill:#4f4f62,stroke:#333
 ```
 
 ### Why NOT CQRS?
