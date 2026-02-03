@@ -31,21 +31,21 @@ Inside domain and application layer, a vertical slicing approach is applied.
 
 ```mermaid
 graph TD
-    subgraph "Infrastructure (Driver Adapters)"
+    subgraph DriverAdapters ["Infrastructure (Driver Adapters)"]
         REST[REST Controller]
         SWAGGER[Swagger UI]
     end
 
-    subgraph "Application Layer"
+    subgraph AppLayer ["Application Layer"]
         Service[Basket/Coupon Service]
     end
 
-    subgraph "Domain Layer (Core)"
+    subgraph DomainLayer ["Domain Layer (Core)"]
         Model[Aggregates & Value Objects]
-        Ports[Repository Interfaces (Ports)]
+        Ports[Repository Interfaces]
     end
 
-    subgraph "Infrastructure (Driven Adapters)"
+    subgraph DrivenAdapters ["Infrastructure (Driven Adapters)"]
         H2[H2 Database Adapter]
         JPA[Spring Data JPA]
     end
@@ -57,9 +57,9 @@ graph TD
     H2 -->|Implements| Ports
     H2 -->|Uses| JPA
     
-    style Domain Layer fill:#f9f,stroke:#333,stroke-width:2px
-    style Infrastructure (Driver Adapters) fill:#ccf,stroke:#333
-    style Infrastructure (Driven Adapters) fill:#ccf,stroke:#333
+    style DomainLayer fill:#f9f,stroke:#333,stroke-width:2px
+    style DriverAdapters fill:#ccf,stroke:#333
+    style DrivenAdapters fill:#ccf,stroke:#333
 ```
 
 ### Why NOT CQRS?
