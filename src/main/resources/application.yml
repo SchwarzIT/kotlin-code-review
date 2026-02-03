@@ -1,6 +1,9 @@
 spring:
   main:
-    web-application-type: reactive
+    # ARCHITECTURAL NOTE: Chosen 'servlet' over 'reactive' to leverage the full capabilities
+    # of JPA/Hibernate for the Domain Model and to prioritize code readability and
+    # maintainability over raw asynchronous throughput for this specific use case.
+    web-application-type: servlet
   datasource:
     url: "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE"
     driverClassName: org.h2.Driver

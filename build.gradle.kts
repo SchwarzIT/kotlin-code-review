@@ -26,11 +26,11 @@ dependencies {
 
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springframework.boot:spring-boot-starter-web")
-    // implementation("org.springframework.boot:spring-boot-starter-webflux")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
+    implementation("io.github.microutils:kotlin-logging-jvm:3.0.5")
 
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.14")
     testImplementation("org.springframework.boot:spring-boot-starter-test") {
@@ -41,7 +41,8 @@ dependencies {
 
 tasks.withType<KotlinCompile> {
     compilerOptions {
-        freeCompilerArgs.add("-Xjsr305=strict")
+        freeCompilerArgs.addAll("-Xjsr305=strict")
+//        javaParameters = true
         jvmTarget.set(JvmTarget.JVM_21)
     }
 }
