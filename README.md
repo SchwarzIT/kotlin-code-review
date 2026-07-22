@@ -36,13 +36,19 @@ To get started with this Kotlin Spring Boot project, follow these steps:
 
 ### 5. Access the application in your browser:
 
-- For the REST API endpoints, navigate to `http://localhost:8080/api/`.
+- For the REST API endpoints, navigate to `http://localhost:8080/api/v1/`.
 - For the Swagger UI documentation, navigate to `http://localhost:8080/swagger-ui/index.html`.
 
 **Documentation:**
 
-- The `apply` method is a GET endpoint that accepts an `CouponDto` object in the request body. It applies the currently active promotions and coupons from the request to the requested basket. If the basket is not found or the application is successful, appropriate HTTP responses are returned.
+- `POST /api/v1/baskets/{basketId}/coupons` accepts a coupon code in the request body. It applies the coupon to the persisted basket and records the relation in `basket_coupon`.
 
-- The `create` method is a POST endpoint that accepts a `ApplicationRequestDto` object in the request body. It creates a new coupon using the provided data.
+- `POST /api/v1/coupons` accepts a coupon representation in the request body and creates a new coupon.
 
-- The `getCoupons` method is a POST endpoint that accepts a `CouponRequestDto` object in the request body. It retrieves a list of coupons based on the provided criteria.
+- `GET /api/v1/coupons?codes={code}` retrieves coupons filtered by coupon code.
+
+**Postman:**
+
+- Import `postman/coupon-api.postman_collection.json` to test the three public endpoints.
+- Run the requests in order. The collection creates a unique coupon code, fetches it, then applies it to seeded basket `1`.
+- Applying a coupon to the same seeded basket twice returns a conflict. Restart the app or reset the H2 database before rerunning the full collection.
