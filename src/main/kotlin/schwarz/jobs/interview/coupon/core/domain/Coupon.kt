@@ -16,21 +16,27 @@ import java.math.BigDecimal
     sequenceName = "coupon_seq",
     allocationSize = 1000,
 )
-data class Coupon(
+class Coupon(
 
     @Id
     @GeneratedValue(
         strategy = GenerationType.SEQUENCE,
         generator = "CouponSequenceGenerator"
     )
-    val id: Long? = null,
+    var id: Long? = null,
 
-    @Column(name = "code")
-    val code: String,
+    @Column(name = "code", unique = true, nullable = false)
+    var code: String,
 
-    @Column(name = "discount", precision = 10, scale = 2)
-    val discount: BigDecimal,
+    @Column(name = "discount", precision = 10, scale = 2, nullable = false)
+    var discount: BigDecimal,
 
-    @Column(name = "minBasketValue", precision = 10, scale = 2)
-    val minBasketValue: BigDecimal,
-)
+    @Column(name = "minBasketValue", precision = 10, scale = 2, nullable = false)
+    var minBasketValue: BigDecimal,
+) {
+
+    override fun equals(other: Any?): Boolean = other is Coupon && code == other.code
+
+    override fun hashCode(): Int = code.hashCode()
+
+}
