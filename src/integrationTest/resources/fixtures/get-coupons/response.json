@@ -1,0 +1,10 @@
+{
+  "coupons": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "code": "PLACEHOLDER",
+      "discount": 0,
+      "minBasketValue": 0
+    }
+  ]
+}
